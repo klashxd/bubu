@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Bubu</title>
+<meta name="claude:search" content="A romantic apology website with a typed letter, hand-drawn cats, floating hearts and tappable surprises. Soft pink and pastel green.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Dancing+Script:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--paper:#fffdf8;--pink:#f8c8d6;--rose:#b8476a;--green:#cfe8cc;--leaf:#47704f;--ink:#4d3a40;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2226;--paper:#382c31;--pink:#6d3f50;--rose:#ffa9c2;--green:#35503c;--leaf:#b9dfb9;--ink:#fbeee6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b2226;--paper:#382c31;--pink:#6d3f50;--rose:#ffa9c2;--green:#35503c;--leaf:#b9dfb9;--ink:#fbeee6;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Nunito,system-ui,sans-serif;overflow-x:hidden;text-align:center}
+section{min-height:80vh;padding:64px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;position:relative;z-index:1}
+h1,h2{font-family:Gaegu,cursive;color:var(--rose);line-height:1.15}
+h1{font-size:clamp(4rem,22vw,8rem)}h2{font-size:clamp(2rem,8vw,3rem)}
+p{max-width:34rem}
+button{font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:var(--pink);border:2px solid var(--rose);border-radius:40px;padding:13px 24px;cursor:pointer;box-shadow:0 5px 0 var(--rose);transition:transform .15s,box-shadow .15s;touch-action:manipulation}
+button:active{transform:translateY(5px);box-shadow:none}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:4px}
+.cat{width:170px;max-width:100%;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 31px,#f8c8d655 31px 32px);max-width:38rem;width:100%;padding:32px 22px;border-radius:6px 28px 6px 28px;border:2px dashed var(--pink);text-align:left;white-space:pre-wrap;line-height:32px}
+.ghost{visibility:hidden}
+.band{background:var(--green)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:18px;width:100%;max-width:700px}
+figure .cat{width:115px}figcaption{font:700 1.3rem Gaegu,cursive}
+.gollo{grid-column:1/-1}.gollo .cat{width:170px}
+.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;width:100%}
+.card{width:min(100%,250px);min-height:190px;border-radius:26px;box-shadow:0 6px 0 var(--rose);background:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.card b{font:700 1.6rem/1.2 Gaegu,cursive;color:var(--rose)}
+.card span{display:none;font-weight:400}.card.open span{display:block;animation:pop .5s}
+.card.open{background:var(--green)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.plain{background:none;border:0;box-shadow:none;padding:4px;font-size:3.5rem}
+.plain .cat{width:150px}
+.beat{animation:beat 1.4s infinite}@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}}
+.note{background:var(--paper);padding:20px;border-radius:20px;animation:pop .6s}
+[hidden]{display:none!important}
+.final{background:linear-gradient(var(--pink),var(--green))}
+.final h2{color:var(--ink);max-width:36rem}
+.hug .cat{animation:hug 1s ease 3}
+@keyframes hug{40%{transform:scale(1.35) rotate(-8deg)}70%{transform:scale(1.2) rotate(8deg)}}
+.float{position:fixed;pointer-events:none;z-index:5;animation:rise var(--t) linear forwards}
+.bg{z-index:2;opacity:.35}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+#pal{position:fixed;left:0;top:0;width:52px;pointer-events:none;z-index:6}
+#pal .cat{width:52px;animation:none}
+.expect{background:linear-gradient(var(--green),var(--pink))}
+.pair{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:12px;width:100%}
+.hand{background:var(--paper);font:700 1.3rem/1.55 Gaegu,cursive;text-align:left;max-width:33rem;padding:26px 22px;border-radius:24px 8px 24px 8px;box-shadow:0 8px 24px #b8476a33}
+.hand p+p{margin-top:1em}
+.fade{opacity:0;transform:translateY(14px);transition:opacity 1.6s,transform 1.6s}.fade.in{opacity:1;transform:none}
+html,body{height:100%;overflow:hidden}
+body{position:relative;perspective:1200px}
+section{position:absolute;inset:0;min-height:0;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:56px 20px 130px;opacity:0;visibility:hidden;transform:translateX(45%) rotateY(-14deg);transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .7s,visibility .9s}
+section.past{transform:translateX(-45%) rotateY(14deg)}
+section.on{opacity:1;visibility:visible;transform:none}
+section>*{flex-shrink:0}
+section>:first-child{margin-top:auto}section>:last-child{margin-bottom:auto}
+.note{scroll-margin-bottom:130px}
+#dots{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:7;pointer-events:none}
+#dots i{width:8px;height:8px;border-radius:8px;background:var(--rose);opacity:.3;transition:width .5s,opacity .5s}
+#dots i.on{width:24px;opacity:1}
+#next{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);translate:-50% 0;z-index:7;background:none;border:0;box-shadow:none;border-radius:16px;padding:0;display:grid;justify-items:center;animation:drift 2.4s ease-in-out infinite}
+#next:active{transform:scale(.9)}
+#next svg{width:70px;height:62px;filter:drop-shadow(0 4px 6px #b8476a55)}
+#next path{fill:var(--pink);stroke:var(--rose);stroke-width:4}
+#next text{fill:var(--ink);font:700 19px Nunito,system-ui,sans-serif}
+#next small{font:700 .8rem Nunito,system-ui,sans-serif;background:var(--paper);border-radius:12px;padding:0 10px}
+@keyframes drift{50%{transform:translateY(-7px)}}
+.pet{width:52px;height:52px;padding:0;border-radius:50%;font-size:1.9rem;line-height:1;color:#e8638c;background:var(--paper);border-color:var(--pink);box-shadow:none;display:block;margin:6px auto}
+.pet.full{background:#fff0f4}
+.pet.thump{animation:thump .9s}
+@keyframes thump{20%{transform:scale(1.35);box-shadow:0 0 22px 8px #ff8fb399}40%{transform:scale(1)}60%{transform:scale(1.2);box-shadow:0 0 18px 6px #ff8fb366}}
+.tally{font-size:.85rem}.sent{font-size:.85rem;line-height:1.4;min-height:2.8em}
+.spark{position:absolute;pointer-events:none;font-size:16px;animation:spark 1s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y));opacity:0}}
+.letter,.hand{position:relative;color:#4a2f22;font:500 1.2rem/1.65 'EB Garamond',Garamond,Georgia,serif;background:radial-gradient(ellipse at center,#fbf0d9 55%,#e8cf9f 100%);border:1px solid #a9825a;outline:1px solid #a9825a;outline-offset:-8px;border-radius:4px;box-shadow:0 10px 28px #4a2f2244,inset 0 0 40px #9c6b3033;padding:76px 26px}
+.letter::before,.letter::after,.hand::before,.hand::after{content:'';position:absolute;width:68px;height:68px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='%237f8f5c' stroke='%234f5d38' stroke-width='1.5'%3E%3Cpath d='M30 52Q8 50 4 72Q27 76 36 56z'/%3E%3Cpath d='M54 46Q78 44 77 66Q55 70 48 50z'/%3E%3C/g%3E%3Cg stroke='%237a2338' stroke-width='2'%3E%3Ccircle cx='40' cy='36' r='26' fill='%23b8506a'/%3E%3Cpath fill='%23c9657c' d='M18 34q4 26 27 23q19-3 18-25q-10 16-24 13q-17-2-21-11z'/%3E%3Cpath fill='none' d='M26 30q3-15 19-13q14 4 9 17q-6 11-18 5q-7-7 1-13q9-5 12 3q0 7-8 5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.letter::before,.hand::before{top:10px;right:10px}
+.letter::after,.hand::after{bottom:10px;left:10px;transform:rotate(-18deg)}
+.letter,.hand{font:500 1.3rem/1.65 'Dancing Script',cursive}
+.letter::before,.letter::after,.hand::before,.hand::after{width:80px;height:80px;filter:drop-shadow(0 3px 3px #4a2f2266);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='w' cx='50' cy='48' r='46' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23cfc4a4'/%3E%3Cstop offset='.55' stop-color='%23f7f2e4'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/radialGradient%3E%3ClinearGradient id='l' x2='1' y2='1'%3E%3Cstop stop-color='%2391a86f'/%3E%3Cstop offset='1' stop-color='%233f5330'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M50 54C24 50 10 22 31 11Q40 3 50 9Q61 3 70 11C90 22 76 50 50 54Z' fill='url(%23w)' stroke='%23b4a786' stroke-width='1'/%3E%3C/defs%3E%3Cg fill='url(%23l)' stroke='%2334462a'%3E%3Cpath d='M30 70Q8 66 1 92Q27 100 40 78ZM70 68Q94 62 99 86Q74 98 60 78Z'/%3E%3Cpath fill='none' d='M35 74L6 90M65 73L94 85'/%3E%3C/g%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(72 50 50)'/%3E%3Cuse href='%23p' transform='rotate(144 50 50)'/%3E%3Cuse href='%23p' transform='rotate(216 50 50)'/%3E%3Cuse href='%23p' transform='rotate(288 50 50)'/%3E%3Cg transform='translate(50 50) scale(.72) translate(-50 -50)'%3E%3Cuse href='%23p' transform='rotate(36 50 50)'/%3E%3Cuse href='%23p' transform='rotate(108 50 50)'/%3E%3Cuse href='%23p' transform='rotate(180 50 50)'/%3E%3Cuse href='%23p' transform='rotate(252 50 50)'/%3E%3Cuse href='%23p' transform='rotate(324 50 50)'/%3E%3C/g%3E%3Cg transform='translate(50 50) scale(.46) translate(-50 -50)'%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(95 50 50)'/%3E%3Cuse href='%23p' transform='rotate(190 50 50)'/%3E%3Cuse href='%23p' transform='rotate(280 50 50)'/%3E%3C/g%3E%3Cg fill='%23f4eedb' stroke='%23a89a76' stroke-width='1.2'%3E%3Cpath d='M39 50Q40 36 54 38Q66 43 60 56Q50 67 39 50Z'/%3E%3Cpath fill='none' d='M43 50Q46 40 55 43Q61 50 53 56Q44 58 47 49Q50 45 55 50'/%3E%3C/g%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+
+<section>
+  <h1>Bubu🥺</h1>
+  <p>I know you’re mad at me, and honestly, you have every reason to be. But before you go any further, can you give me just a little moment?</p>
+  <div data-cat="happy heart"></div>
+  <button id="openBtn">Open your apology letter 💌</button>
+</section>
+
+<section id="letterSec" hidden>
+  <div class="letter" id="letter" aria-live="off"></div>
+  <button id="skip">Show the whole letter</button>
+</section>
+
+<section class="band">
+  <h2>Little paws, forever in your heart 🐾</h2>
+  <p>I know I didn’t remember every name, but that doesn’t mean their memories aren’t important. I understand that each one was special to you, and I apologies for not  showing understanding.</p>
+  <h3 style="font:700 1.5rem/1.3 Gaegu,cursive;color:var(--rose)">Give each little angel a little love 💗</h3>
+  <div class="cats" id="memorial"></div>
+</section>
+
+<section>
+  <h2>What I’ll do differently</h2>
+  <p>Tap a card.</p>
+  <div class="cards">
+    <button class="card"><b>The notification problem 🔔</b><span>I’ll be more mindful about my notifications and communication.</span></button>
+    <button class="card"><b>The chess situation ♟️</b><span>I’ll communicate what I’m doing instead of leaving you wondering.</span></button>
+    <button class="card"><b>Your little babies 🐈</b><span>I’ll respect and cherish the memories of every little soul that was special to you.</span></button>
+  </div>
+</section>
+
+<section>
+  <h2>A little corner for you</h2>
+  <button class="plain" id="mood" aria-label="Change the cat’s expression"></button>
+  <p id="moodText">Tap the cat.</p>
+  <button id="love">Send Bubu some love 💗</button>
+  <button class="plain beat" id="secret" aria-label="Hidden message">💗</button>
+  <p class="note" id="secretText" hidden>You found it. The little things that matter to you matter to me too.</p>
+  <button id="more">One more thing, Bubu…</button>
+  <p class="note" id="moreText" hidden>You don’t have to forgive me right away. I just hope I can show you through my actions that I care about you and the little things that matter to you.</p>
+</section>
+
+<section class="expect">
+  <p><b>You never have to apologise for expecting things from me 💗</b></p>
+  <h2>Bubu, please don’t say sorry for that…</h2>
+  <div class="pair">
+    <div data-kitten></div>
+    <div class="hand" id="hand">
+      <p>You don’t have to apologise for having expectations from me. You’re allowed to want my attention, honesty, time and little efforts. I don’t want you to feel guilty for telling me when something hurts you.</p>
+      <p>I don’t expect you to stop expecting things from me. I want to understand those expectations better and put genuine effort into meeting them.</p>
+      <p>You deserve someone who listens when you express your feelings, not someone who makes you feel bad for expressing them.</p>
+    </div>
+  </div>
+  <button id="remind">Tap if you need a reminder 💗</button>
+  <p class="note" id="remindText" aria-live="polite" hidden>Your feelings aren’t a burden, Bubu. And you never have to pretend something doesn’t hurt just to make things easier for me.</p>
+</section>
+
+<section class="final" id="final">
+  <div data-cat="happy heart"></div>
+  <h2>Still your silly boy, who has some things to learn to be a better person for you. ❤️</h2>
+  <p>Sorry, Bubu. I love you I’ll always there for you.</p>
+  <button id="hug">One last hug? 🐱💗</button>
+  <p id="hugText" aria-live="polite"></p>
+</section>
+
+<div id="dots" role="img"></div>
+<button id="next"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84C-22 40 18-14 50 23c32-37 72 17 0 61z"/><text id="nextText" x="50" y="48" text-anchor="middle">Next</text></svg><small id="backText" hidden>Back to beginning</small></button>
+<div id="pal" aria-hidden="true"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function cat(mood='happy',fur='#f6d3a8',heart=false){
+  const eyes={happy:'<path d="M37 55q6-8 12 0M71 55q6-8 12 0"/>',
+    open:'<circle cx="43" cy="53" r="4" fill="#4d3a40"/><circle cx="77" cy="53" r="4" fill="#4d3a40"/>',
+    sad:'<path d="M37 52q6 7 12 0M71 52q6 7 12 0"/>',
+    love:'<g stroke="none" fill="#d9517a" font-size="17"><text x="35" y="60">♥</text><text x="69" y="60">♥</text></g>'}[mood];
+  return `<svg class="cat" viewBox="0 0 120 130" aria-hidden="true"><g fill="${fur}" stroke="#4d3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M92 112q28 2 20-28" fill="none"/><ellipse cx="60" cy="102" rx="36" ry="25"/>
+  <path d="M20 55L18 10l28 16q14-5 28 0l28-16-2 45q4 35-40 35T20 55z"/>
+  <g fill="none">${eyes}<path d="M52 66q4 6 8 0q4 6 8 0M12 62l18 3M13 74l18-3M108 62l-18 3M107 74l-18-3"/></g>
+  ${heart?'<path fill="#f28bab" d="M60 123C20 100 40 76 60 91c20-15 40 9 0 32z"/><circle cx="36" cy="103" r="8"/><circle cx="84" cy="103" r="8"/>':''}</g></svg>`;
+}
+document.querySelectorAll('[data-cat]').forEach(e=>e.innerHTML=cat('happy',undefined,true));
+
+$('memorial').innerHTML=[['Gollo','#f6d3a8','gollo'],['Forever loved','#fff'],['Forever family','#c9c3c6'],['Always yours','#b99a86'],['Never just a cat','#f3b98b']]
+ .map(([n,c,k],i)=>`<figure class="${k||''}">${cat(i%2?'open':'happy',c)}<figcaption>${i%2?'💚':'🩷'} ${n}</figcaption></figure>`).join('');
+
+document.querySelectorAll('#memorial figure').forEach((f,i)=>{
+  f.style.position='relative';
+  const who=i?'this little angel':'Gollo';
+  f.insertAdjacentHTML('beforeend',`<button class="pet" aria-label="Send love to ${who}">♡</button><p class="tally"></p><p class="sent" aria-live="polite"></p>`);
+  const b=f.querySelector('.pet'),tally=f.querySelector('.tally'),key='bubu-love-'+i;
+  let count=0;
+  try{count=Number(localStorage.getItem(key))||0}catch(e){}
+  const show=()=>{tally.textContent=`Love received: ${count}`;if(count){b.textContent='♥';b.classList.add('full')}};
+  show();
+  b.onclick=()=>{
+    count++;show();
+    try{localStorage.setItem(key,count)}catch(e){}
+    f.querySelector('.sent').textContent='Sending love to this little angel. 🐾';
+    b.classList.remove('thump');void b.offsetWidth;b.classList.add('thump');
+    ['🩷','💚','🐾','🩷','💚','🐾'].forEach((s,k)=>{
+      const p=document.createElement('span'),a=k*Math.PI/3;
+      p.className='spark';p.textContent=s;p.setAttribute('aria-hidden','true');
+      p.style.cssText=`left:${b.offsetLeft+b.offsetWidth/2-8}px;top:${b.offsetTop+10}px;--x:${Math.cos(a)*55}px;--y:${Math.sin(a)*55-20}px`;
+      f.append(p);setTimeout(()=>p.remove(),1000);
+    });
+  };
+});
+
+const text=`Bubu,
+
+I know I messed up, and I don’t want to make excuses for it.
+
+I know how much your cats meant to you, and I’m sorry that I only remembered Gollo. I should have remembered and respected the memories of all your little babies. I understand that they weren’t just cats to you. They were family, and each of them holds a special place in your heart.
+
+I’m sorry for not turning on my notification sound too. I should have been more attentive instead of making you feel like I wasn’t there.
+
+And about chess… I should have told you that I was playing instead of leaving you wondering what I was doing. You deserve honesty and communication, even about the little things.
+
+Bubu, I know saying sorry won’t magically fix everything. I don’t expect you to stop being upset immediately.I know you had expectations in my and I couldn’t full fill that.As your close one it’s normal to have expectations on me.I will do what I expect from me from now on and I’m not making fake promises.I will never disappoint you ever again.I just want you to know that your feelings matter to me the most, and I’ll try to be more thoughtful and attentive.
+
+You deserve to feel heard, remembered and appreciated.
+
+I’m really sorry, Bubu. ❤️`;
+let n=0,timer;
+function draw(){const g=document.createElement('span');g.className='ghost';g.textContent=text.slice(n);$('letter').replaceChildren(text.slice(0,n),g);if(n>=text.length){clearInterval(timer);$('skip').hidden=true}}
+$('openBtn').onclick=()=>go(1);
+$('skip').onclick=()=>{n=text.length;draw()};
+
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+const moods=[['open','Mrrp? Hi, Bubu.'],['sad','It’s okay to still be upset.'],['love','Purring, just for you.'],['happy','A slow blink for Bubu.']];
+let m=0;
+function setMood(){$('mood').innerHTML=cat(moods[m][0]);}
+setMood();
+$('mood').onclick=()=>{m=(m+1)%4;setMood();$('moodText').textContent=moods[m][1]};
+
+function float(s,x,y,t,size,extra=''){
+  const e=document.createElement('span');e.className='float '+extra;e.textContent=s;
+  e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px;--t:${t}s`;
+  document.body.append(e);setTimeout(()=>e.remove(),t*1000);
+}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+setInterval(()=>{if(!document.hidden)float(['🩷','🩷','🐱','🌸'][Math.random()*4|0],rnd(0,innerWidth-30),innerHeight,rnd(9,14),rnd(14,24),'bg')},900);
+function burst(list){for(let i=0;i<35;i++)setTimeout(()=>float(list[i%list.length],rnd(0,innerWidth-40),innerHeight-rnd(20,160),rnd(2.5,5),rnd(20,40)),i*45)}
+$('love').onclick=()=>burst(['💗','🐾','💚','🌸']);
+$('secret').onclick=()=>{$('secretText').hidden=false};
+$('more').onclick=()=>{$('moreText').hidden=false};
+$('hug').onclick=()=>{
+  const f=$('final');f.classList.remove('hug');void f.offsetWidth;f.classList.add('hug');
+  burst(['💗','❤️','🐱','💕']);
+  $('hugText').textContent='Sending you the softest hug, whenever you’re ready for it. 🤍';
+};
+
+document.querySelector('[data-kitten]').innerHTML=cat('happy','#fff');
+$('remind').onclick=()=>{$('remindText').hidden=false};
+$('hand').classList.add('fade');
+const slides=[...document.querySelectorAll('section')];
+let page=0;
+$('letterSec').hidden=false;
+$('dots').innerHTML='<i></i>'.repeat(slides.length);
+function go(to){
+  page=Math.max(0,Math.min(to,slides.length-1));
+  slides.forEach((s,i)=>{s.classList.toggle('on',i===page);s.classList.toggle('past',i<page);s.inert=i!==page});
+  slides[page].scrollTop=0;
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===page));
+  $('dots').setAttribute('aria-label',`Page ${page+1} of ${slides.length}`);
+  const last=page===slides.length-1;
+  $('nextText').textContent=last?'↺':'Next';
+  $('backText').hidden=!last;
+  $('next').setAttribute('aria-label',last?'Back to beginning':'Next');
+  if(slides[page].id==='letterSec'&&!timer){draw();timer=setInterval(()=>{n+=1;draw()},32)}
+  if(slides[page].classList.contains('expect'))$('hand').classList.add('in');
+  if(last&&!$('final').dataset.met){$('final').dataset.met=1;setTimeout(()=>burst(['🌸','🩷','💚']),700)}
+}
+$('next').onclick=()=>go(page===slides.length-1?0:page+1);
+let sx=null,sy;
+addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{
+  if(sx===null)return;
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(page+(dx<0?1:-1));
+},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(page+1);if(e.key==='ArrowLeft')go(page-1)});
+document.querySelectorAll('#secret,#more,#remind').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>$(b.id+'Text').scrollIntoView({block:'nearest',behavior:'smooth'}),50)));
+go(0);
+
+const pal=$('pal');pal.innerHTML=cat('open','#fff');
+let tx=innerWidth-70,ty=innerHeight-90,px=tx,py=ty;
+const follow=e=>{tx=Math.min(e.clientX+14,innerWidth-56);ty=e.clientY+14};
+addEventListener('pointermove',follow);addEventListener('pointerdown',follow);
+(function walk(){px+=(tx-px)*.08;py+=(ty-py)*.08;pal.style.transform=`translate(${px}px,${py}px)`;requestAnimationFrame(walk)})();
+</script>
+</body>
+</html>
